@@ -33,8 +33,9 @@ export default function Page() {
 
       {/* TOP: Cinematic Parallax Header (from v13) + Missing Intro Lines */}
       <motion.div style={{ y: yText }} className="relative z-10 w-full flex flex-col items-center justify-center min-h-screen px-6 pointer-events-none text-center pt-24">
-        <motion.p 
-          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 3 }}
+        <div aria-hidden className="hero-glow absolute left-1/2 top-1/2 -z-10 h-[26rem] w-[26rem] sm:h-[38rem] sm:w-[38rem] rounded-full" />
+        <motion.p
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.5 }}
           className="text-[10px] sm:text-xs font-mono text-muted tracking-widest md:tracking-[0.5em] uppercase mb-8"
         >
           <Text>{profile.name}</Text> // <Text>{profile.title}</Text>
@@ -43,14 +44,14 @@ export default function Page() {
         <motion.h1 
           initial={{ opacity: 0, scale: 1.2, filter: 'blur(20px)' }}
           animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-          transition={{ duration: 2.5, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
           className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter text-white leading-[0.9]"
         ><Text>{"Architecting"}</Text><br/>
-          <motion.span style={{ letterSpacing }} className="text-transparent bg-clip-text bg-gradient-to-b from-white to-white/30 inline-block"><Text>{"resilience"}</Text></motion.span>
+          <motion.span style={{ letterSpacing }} className="text-sheen inline-block pb-2"><Text>{"resilience"}</Text></motion.span>
         </motion.h1>
-        
-        <motion.h2 
-          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5, duration: 2 }}
+
+        <motion.h2
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6, duration: 1.2 }}
           className="mt-6 md:mt-8 text-xl sm:text-3xl md:text-5xl font-light text-slate-400"
         ><Text>{"for data-intensive systems."}</Text></motion.h2>
 
@@ -58,14 +59,14 @@ export default function Page() {
         <motion.div 
           initial={{ opacity: 0, y: 20 }} 
           animate={{ opacity: 1, y: 0 }} 
-          transition={{ delay: 2.5, duration: 2 }}
+          transition={{ delay: 1, duration: 1.2 }}
           className="mt-12 max-w-3xl mx-auto space-y-6 text-base md:text-lg lg:text-xl text-slate-100 font-medium leading-relaxed px-4 drop-shadow-md"
         >
           <p><Text>{profile.introLines[0]}</Text></p>
           <p className="text-emerald-300 italic"><Text>{profile.introLines[1]}</Text></p>
         </motion.div>
 
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 3.5, duration: 2 }} className="mt-16 pointer-events-auto">
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.8, duration: 1.2 }} className="mt-16 pointer-events-auto">
           <div className="w-px h-16 bg-gradient-to-b from-emerald-500/50 to-transparent mx-auto" />
           <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-emerald-500 mt-4 animate-pulse"><Text>{"Scroll to Continue"}</Text></p>
         </motion.div>
@@ -83,7 +84,7 @@ export default function Page() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ delay: i * 0.1, duration: 0.8 }}
-              className="group relative bg-white/[0.03] backdrop-blur-md border border-white/10 p-6 md:p-8 rounded-2xl flex flex-col items-center text-center overflow-hidden hover:bg-white/[0.08] transition-all cursor-crosshair"
+              className={`group relative bg-white/[0.03] backdrop-blur-md border border-white/10 ring-1 ${cred.ring} ${cred.shadow} p-6 md:p-8 rounded-2xl flex flex-col items-center text-center overflow-hidden hover:bg-white/[0.08] hover:-translate-y-1 transition-all duration-300 cursor-crosshair`}
             >
               {/* Eruptive Hover Glow */}
               <div 
@@ -91,7 +92,7 @@ export default function Page() {
                 style={{ background: `radial-gradient(circle at center, ${cred.glow} 0%, transparent 60%)` }}
               />
 
-              <div className="w-14 h-14 relative opacity-50 group-hover:opacity-100 transition-opacity duration-500 z-10">
+              <div className="w-14 h-14 relative opacity-80 group-hover:opacity-100 transition-opacity duration-500 z-10">
                 <Image src={cred.logo} alt={cred.name} fill className="object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]" />
               </div>
               
