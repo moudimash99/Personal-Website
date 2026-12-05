@@ -273,8 +273,8 @@ export const missions = [
   },
   {
     id: 'aimtools',
-    title: 'Mission VI — AimTools',
-    meta: 'Full-Stack Developer • Jun 2020 – Feb 2021 • Beirut',
+    title: 'Mission VI — Urbanseller',
+    meta: 'Freelance Full-Stack Developer • Jun 2020 – Feb 2021 • Beirut',
     profile:
       'Delivered a web order-management platform with Amazon integration, C#/.NET backend, Angular frontend, and Azure hosting.',
     icon: BriefcaseBusiness,
