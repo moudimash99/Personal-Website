@@ -6,7 +6,7 @@ export const missions = [
   {
     id: 'airbus-electric-center',
     title: 'Mission I — Airbus Operations (Electric Center)',
-    meta: 'Systems Engineering & Quality Intern • Apr 2026 – Nov 2026 • Toulouse',
+    meta: 'Systems Engineering & Quality Intern • May 2026 – Nov 2026 • Toulouse',
     profile:
       'Reducing Non-Conformances (NC) and the Cost of Non-Quality (CoNQ): centralizing quality data in Skywise, grouping recurring defects, and using what they cost to decide which ones to go after first.',
     icon: Plane,
