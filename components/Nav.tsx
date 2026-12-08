@@ -83,7 +83,7 @@ export default function Nav() {
           </button>
         </div>
       </Container>
-      <div id="phone-menu" hidden={!open} className="md:hidden border-t border-border/60">
+      <div id="phone-menu" hidden={!open} className="md:hidden max-h-[calc(100dvh-3rem)] overflow-y-auto overscroll-contain border-t border-border/60">
         <Container>
           <nav aria-label={t('Phone menu')} className="py-2">
             <ul className="divide-y divide-border/40">
