@@ -34,6 +34,10 @@ export const credentials = [
     name: 'Murex',
     subtitle: 'HFT Log Analysis & Delivery',
     logo: '/images/real-logo-murex.png',
+    // Dark logo on a transparent background: shown on a light plate so it reads on the dark card.
+    plate: true,
+    // A wide wordmark: a wider plate keeps the name readable.
+    logoBox: 'w-24',
     glow: 'rgba(34,211,238,0.4)',
     ring: 'ring-cyan-500/40 hover:ring-cyan-400/70',
     shadow: 'hover:shadow-[0_0_40px_rgba(34,211,238,0.35)]',
@@ -61,6 +65,8 @@ export const credentials = [
     name: 'ISAE-SUPAERO',
     subtitle: 'MS Systems Engineering',
     logo: '/images/real-logo-isae.png',
+    // Dark logo on a transparent background: shown on a light plate so it reads on the dark card.
+    plate: true,
     glow: 'rgba(139,92,246,0.4)',
     ring: 'ring-violet-500/40 hover:ring-violet-400/70',
     shadow: 'hover:shadow-[0_0_40px_rgba(139,92,246,0.35)]',

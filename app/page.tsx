@@ -92,9 +92,17 @@ export default function Page() {
                 style={{ background: `radial-gradient(circle at center, ${cred.glow} 0%, transparent 60%)` }}
               />
 
-              <div className="w-14 h-14 relative opacity-80 group-hover:opacity-100 transition-opacity duration-500 z-10">
-                <Image src={cred.logo} alt={cred.name} fill className="object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]" />
-              </div>
+              {cred.plate ? (
+                <div className={`${cred.logoBox ?? 'w-14'} h-14 relative rounded-xl bg-white/90 shadow-[0_0_15px_rgba(255,255,255,0.25)] opacity-90 group-hover:opacity-100 transition-opacity duration-500 z-10`}>
+                  <div className="absolute inset-1.5">
+                    <Image src={cred.logo} alt={cred.name} fill className="object-contain" />
+                  </div>
+                </div>
+              ) : (
+                <div className="w-14 h-14 relative opacity-80 group-hover:opacity-100 transition-opacity duration-500 z-10">
+                  <Image src={cred.logo} alt={cred.name} fill className="object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]" />
+                </div>
+              )}
               
               <div className="mt-6 z-10">
                 <h4 className="text-sm font-bold text-white tracking-wide"><Text>{cred.name}</Text></h4>
