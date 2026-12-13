@@ -1,5 +1,33 @@
 # Personal-Website
 
+The personal website at machaka.net (Next.js 14, Tailwind), in French and English, with link tracking for the CV and an
+admin page for it.
+
+## Run it on this machine
+
+Node 20, as in the `Dockerfile`:
+
+```
+npm ci
+npm run dev                    # http://localhost:3000, reloads on a change
+npm run build && npm start     # as it runs live
+```
+
+| Variable | |
+|---|---|
+| `ADMIN_KEY` | opens `/admin/links`, the link tracking dashboard; also needed by `/api/links` |
+| `TRACKING_DIR` | where the tracking files go (default `tracking-data/`, gitignored) |
+| `TRACKING_SALT` | optional; `ADMIN_KEY` is used without it |
+| `SITE_URL` | optional; the address in the links it makes (default: the one the page was opened at) |
+
+They go in `.env`, which is gitignored.
+
+## Where things are
+
+- `app/` the pages, `components/` their parts, `lib/` the tracking and the language choice.
+- `data/` the text: missions, profile, CV sections; `data/fr.json` holds the French.
+- Languages, and how to check both: [LOCALIZATION.md](LOCALIZATION.md).
+
 <!-- where-it-runs: made by Infra/scripts/readmes.py from Infra/services.yaml; edit the entry there, not here -->
 ## Where it runs
 
